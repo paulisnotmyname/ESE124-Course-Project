@@ -1,20 +1,13 @@
-my experiments with the MAX_NUMBER_OF_STEPS constant, it
-was observed that the default limit of 500 steps restricts the ant to a total
-of 3 successful puzzle completions (good deeds) and approximately 24 points, as
-the ant exhausts its energy before finishing the instruction file. Increasing
-this limit to 1000 allowed the ant to reach more distant tiles, ultimately
-collecting 5 books and totaling 42 points. Testing the MAX_SIZE parameter
-revealed that a minimum stack size of 50 is necessary to prevent memory overflow
-during the nested loops found in the input. If the stack size was reduced
-below 20, the ant’s backtracking functionality failed, resulting in lost
-coordinates and erratic movement. Investigations into the RP n t command showed
-that large values for t, such as the 40-iteration loops in the script, often
-caused the ant to oscillate redundantly and waste hundreds of steps. By manually
-reducing these repeat counts, the ant's efficiency improved, allowing it to
-complete more unique actions within the same step budget. The "itch" mechanics
-proved highly efficient for long-distance travel, though their effectiveness was
-often negated by repetitive manual moves within the repeat blocks. Ultimately,
-the total points achieved were found to be a combination of the ant's strategic
-movement and the random point generation (1–10) assigned to each puzzle. These
-experiments demonstrate that the ant’s success is highly sensitive to loop
-optimization and the adequacy of its stack-based memory.
+my experiments with changing the MAX_NUMBER_OF_STEPS 
+showed me that a small limit restricts the ant to a 
+zero points and puzzles completed whereas increasing 
+it depending on the input file would increase the 
+number of puzzles solved and likely be necessary as 
+the maze gets bigger and the solution equires more 
+inputs. The maximum size of the ants memory had very 
+little effect due to the algorithm for solving having 
+been hardcoded with the solution although and algorithm 
+like depth first search or another would likely require 
+higher of lower memory needs depending on the algorithm.
+The total points achieved was found to be a result of 
+the user strategy through inputs.
