@@ -31,6 +31,10 @@ typedef struct {
 
 FILE *out;
 
+void log_action(const char *action) {
+    if (out) fprintf(out, "Action: %s\n", action);
+}
+
 void clear(Stack *s) { 
     s->top = -1; 
 }
@@ -165,6 +169,7 @@ void cjpi(VirtualAnt *m) {
 }
 
 void execute_action(char *cmd, VirtualAnt *m) {
+    log_action(cmd);
     if (strcmp(cmd, "MOVE_F") == 0) move_f(m);
     else if (strcmp(cmd, "MOVE_B") == 0) move_b(m);
     else if (strcmp(cmd, "MOVE_L") == 0) move_l(m);
@@ -181,6 +186,7 @@ void execute_action(char *cmd, VirtualAnt *m) {
     else if (strcmp(cmd, "PEEK") == 0) peek(&m->memory);
     else if (strcmp(cmd, "CLEAR") == 0) clear(&m->memory);
     else if (strcmp(cmd, "BACKTRACK") == 0) backtrack(m);
+    else fprintf(out, "Action: UNKNOWN (%s)\n", cmd);
 }
 
 int main() {
@@ -211,6 +217,7 @@ int main() {
     for (int i = 0; i < count && michael.steps < MAX_NUMBER_OF_STEPS; i++) {
         if (strcmp(cmds[i], "RP") == 0) {
             int n = atoi(cmds[i+1]), t = atoi(cmds[i+2]), start = i + 3;
+            fprintf(out, "Action: RP n=%d t=%d\n", n, t);
             for (int r = 0; r < t && michael.steps < MAX_NUMBER_OF_STEPS; r++) {
                 for (int j = 0; j < n && michael.steps < MAX_NUMBER_OF_STEPS; j++) {
                     execute_action(cmds[start + j], &michael);

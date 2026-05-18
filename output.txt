@@ -1,8 +1,46 @@
+Action: CLEAR
+Action: PUSH
+Action: MARK
+Action: RP n=1 t=5
+Action: MOVE_F
+Action: MOVE_F
+Action: MOVE_F
+Action: MOVE_F
+Action: MOVE_F
+Action: CWR
+Action: BJPI
 Michael found a book! (Total: 1)
+Action: RP n=1 t=3
+Action: MOVE_F
+Action: MOVE_F
+Action: MOVE_F
+Action: CWL
+Action: BJPI
 Michael found a book! (Total: 2)
 Michael found a book! (Total: 3)
+Action: CWR
+Action: BJPI
+Action: MOVE_F
+Action: MOVE_F
+Action: RP n=1 t=6
+Action: MOVE_F
+Action: MOVE_F
+Action: MOVE_F
+Action: MOVE_F
+Action: MOVE_F
+Action: MOVE_F
+Action: CWL
+Action: BJPI
 Michael found a book! (Total: 4)
 Solved puzzle for 1 points! (Total: 1, Books left: 3)
+Action: RP n=1 t=2
+Action: MOVE_L
+Action: MOVE_L
+Action: MOVE_F
+Action: CWR
+Action: BJPI
 Solved puzzle for 1 points! (Total: 2, Books left: 2)
+Action: CWB
+Action: BJPI
 
 Simulation Over. Steps: 100, Points: 2
