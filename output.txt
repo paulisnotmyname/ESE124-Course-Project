@@ -1,0 +1,8 @@
+Michael found a book! (Total: 1)
+Michael found a book! (Total: 2)
+Michael found a book! (Total: 3)
+Michael found a book! (Total: 4)
+Solved puzzle for 1 points! (Total: 1, Books left: 3)
+Solved puzzle for 1 points! (Total: 2, Books left: 2)
+
+Simulation Over. Steps: 100, Points: 2
