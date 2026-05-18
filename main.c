@@ -5,11 +5,7 @@
 #define MAX_SIZE 1000
 #define MAX_NUMBER_OF_STEPS 100
 
-#define EMPTY '.'
-#define WALL '#'
-#define BOOK 'B'
-#define PUZZLE 'P' 
-#define MARKED 'm' 
+FILE *out = NULL;
 
 typedef struct { 
     int x, y; 
@@ -28,8 +24,6 @@ typedef struct {
     Stack memory;
     char map[1000][1000];
 } VirtualAnt;
-
-FILE *out;
 
 void log_action(const char *action) {
     if (out) fprintf(out, "Action: %s\n", action);
@@ -57,16 +51,16 @@ Position peek(Stack *s) {
 }
 
 void check_tile(VirtualAnt *m) {
-    if (m->map[m->x][m->y] == BOOK) {
+    if (m->map[m->x][m->y] == 'B') {
         m->books++;
-        m->map[m->x][m->y] = EMPTY;
+        m->map[m->x][m->y] = '.';
         fprintf(out, "Michael found a book! (Total: %d)\n", m->books);
-    } else if (m->map[m->x][m->y] == PUZZLE) {
+    } else if (m->map[m->x][m->y] == 'P') {
         if (m->books > 0) {
             int earned = 1;
             m->points += earned;
             m->books--;
-            m->map[m->x][m->y] = EMPTY;
+            m->map[m->x][m->y] = '.';
             fprintf(out, "Solved puzzle for %d points! (Total: %d, Books left: %d)\n", earned, m->points, m->books);
         } else {
             fprintf(out, "Found a puzzle but need a book to solve it!\n");
@@ -82,33 +76,32 @@ void backtrack(VirtualAnt *m) {
 }
 
 void mark(VirtualAnt *m) { 
-    m->map[m->x][m->y] = MARKED; 
+    m->map[m->x][m->y] = 'm'; 
 }
 void move_f(VirtualAnt *m) { 
-    if (m->x + 1 < 1000 && m->map[m->x+1][m->y] != WALL) { 
+    if (m->x + 1 < 1000 && m->map[m->x+1][m->y] != '#') { 
         m->x++; m->steps++; check_tile(m); 
     } 
 }
 void move_b(VirtualAnt *m) { 
-    if (m->x - 1 >= 0 && m->map[m->x-1][m->y] != WALL) { 
+    if (m->x - 1 >= 0 && m->map[m->x-1][m->y] != '#') { 
         m->x--; m->steps++; check_tile(m); 
     } 
 }
 void move_l(VirtualAnt *m) { 
-    if (m->y - 1 >= 0 && m->map[m->x][m->y-1] != WALL) { 
+    if (m->y - 1 >= 0 && m->map[m->x][m->y-1] != '#') { 
         m->y--; m->steps++; check_tile(m); 
     } 
 }
 void move_r(VirtualAnt *m) { 
-    if (m->y + 1 < 1000 && m->map[m->x][m->y+1] != WALL) { 
+    if (m->y + 1 < 1000 && m->map[m->x][m->y+1] != '#') { 
         m->y++; m->steps++; check_tile(m); 
     } 
 }
 
-
 void cwf(VirtualAnt *m) {
     int c = 0, x = m->x + 1;
-    while (x < 1000 && m->map[x][m->y] != WALL) { 
+    while (x < 1000 && m->map[x][m->y] != '#') { 
         c++; 
         x++; 
     }
@@ -119,7 +112,7 @@ void cwf(VirtualAnt *m) {
 }
 void cwb(VirtualAnt *m) {
     int c = 0, x = m->x - 1;
-    while (x >= 0 && m->map[x][m->y] != WALL) { 
+    while (x >= 0 && m->map[x][m->y] != '#') { 
         c++; 
         x--; 
     }
@@ -130,7 +123,7 @@ void cwb(VirtualAnt *m) {
 }
 void cwl(VirtualAnt *m) {
     int c = 0, y = m->y - 1;
-    while (y >= 0 && m->map[m->x][y] != WALL) { 
+    while (y >= 0 && m->map[m->x][y] != '#') { 
         c++; 
         y--; 
     }
@@ -141,7 +134,7 @@ void cwl(VirtualAnt *m) {
 }
 void cwr(VirtualAnt *m) {
     int c = 0, y = m->y + 1;
-    while (y < 1000 && m->map[m->x][y] != WALL) { 
+    while (y < 1000 && m->map[m->x][y] != '#') { 
         c++; 
         y++; 
     }
